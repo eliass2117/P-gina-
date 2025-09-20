@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación a Merendar</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: #fff0f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-image: url('https://i.ibb.co/2MZcB1R/vintage-flowers.png'); /* Imagen vintage de flores */
+            background-size: cover;
+            background-position: center;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3em;
+            color: #ff69b4;
+            text-shadow: 2px 2px #fffacd;
+            text-align: center;
+            margin: 20px;
+        }
+
+        .invitation-box {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: bold;
+            color: #d2691e;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 100%;
+            font-size: 1em;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: none;
+            background: #ff69b4;
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff1493;
+        }
+
+        .confirmation {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #32cd32;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>¡Te invito a merendar!</h1>
+    <div class="invitation-box">
+        <p>Elige el día, fecha y hora para disfrutar de una merienda juntos:</p>
+        <label for="day">Día de la semana:</label>
+        <select id="day">
+            <option value="Lunes">Lunes</option>
+            <option value="Martes">Martes</option>
+            <option value="Miércoles">Miércoles</option>
+            <option value="Jueves">Jueves</option>
+            <option value="Viernes">Viernes</option>
+            <option value="Sábado">Sábado</option>
+            <option value="Domingo">Domingo</option>
+        </select>
+
+        <label for="date">Fecha:</label>
+        <input type="date" id="date">
+
+        <label for="time">Hora:</label>
+        <input type="time" id="time">
+
+        <button onclick="confirmInvitation()">Confirmar</button>
+
+        <div class="confirmation" id="confirmation"></div>
+    </div>
+
+    <script>
+        function confirmInvitation() {
+            const day = document.getElementById('day').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            if (!date || !time) {
+                alert("Por favor selecciona fecha y hora.");
+                return;
+            }
+
+            const confirmationText = `¡Perfecto! Nos vemos el ${day}, ${date} a las ${time}. 🌸`;
+            document.getElementById('confirmation').innerText = confirmationText;
+        }
+    </script>
+</body>
+</html>
